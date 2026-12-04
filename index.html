@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flappy Bird Online - Free Bird Flying Game (Chidiya Udaan)</title>
+<meta name="description" content="Play Flappy Bird online for free. Tap to fly between bamboo pipes, collect coins, survive the day and night cycle and climb the world leaderboard. Works on mobile and desktop, no download needed.">
+<meta name="keywords" content="flappy bird, flappy bird online, play flappy bird, free online bird game, tap to fly game, chidiya udaan, arcade browser game">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Chidiya Udaan">
+<meta name="theme-color" content="#4bb8e8">
+<link rel="canonical" href="https://flappybird.multiwork.in/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flappy Bird">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Flappy Bird Online - Free Bird Flying Game">
+<meta property="og:description" content="Tap to fly between bamboo pipes, grab coins, beat the day and night cycle and climb the world leaderboard. Free to play in your browser.">
+<meta property="og:url" content="https://flappybird.multiwork.in/">
+<meta property="og:image" content="https://flappybird.multiwork.in/og.jpg">
+<meta property="og:image:width" content="1392">
+<meta property="og:image:height" content="752">
+<meta property="og:image:alt" content="Flappy Bird game screen with a red bird flying between green bamboo pipes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Flappy Bird Online - Free Bird Flying Game">
+<meta name="twitter:description" content="Tap to fly through bamboo pipes, collect coins and climb the world leaderboard. Free browser game.">
+<meta name="twitter:image" content="https://flappybird.multiwork.in/og.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Flappy Bird">
+<meta name="format-detection" content="telephone=no">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Flappy Bird","alternateName":"Chidiya Udaan","url":"https://flappybird.multiwork.in/","image":"https://flappybird.multiwork.in/og.jpg","description":"A free browser Flappy Bird game: tap to fly between bamboo pipes, collect coins, survive the day and night cycle and compete on the world leaderboard.","genre":["Arcade","Casual"],"gamePlatform":["Web browser","Mobile browser"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},"publisher":{"@type":"Organization","name":"Chidiya Udaan","url":"https://flappybird.multiwork.in/"}}
+</script>
+<link rel="preconnect" href="https://chidiya-udaan-ik9bre-preview.freebuff.site" crossorigin>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: game canvas in the middle, sound control below */
+:root{--bg:#14324a;--fg:#fff8e7;--gold:#ffc83d;--leaf:#2f9e5b;--ink:#10212e;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:'Trebuchet MS',system-ui,sans-serif}
+body{overflow:hidden;height:100dvh;background:linear-gradient(#4bb8e8,#ffe3b0)}
+main{position:relative;display:flex;align-items:center;justify-content:center;height:100dvh;width:100vw;padding:0;gap:0;overflow:hidden}
+canvas{width:100vw;height:100dvh;display:block;touch-action:none;user-select:none;cursor:pointer}
+button,label{background:var(--gold);color:var(--ink);border:0;border-radius:8px;padding:7px 11px;font:bold 13px inherit;font-family:inherit;cursor:pointer;opacity:.92}
+button:focus-visible,label:focus-within{outline:3px solid var(--fg)}
+#nbox{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(6,14,26,.6);padding:16px}
+#nbox[hidden]{display:none!important}
+.ncard{background:#14324a;border:3px solid #ffc83d;border-radius:18px;padding:18px 16px;width:min(320px,86vw);text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.ncard h2{margin:0 0 4px;font-size:19px;color:#ffc83d}
+.ncard p{margin:0 0 12px;font-size:11.5px;color:#cfe0ef;line-height:1.35}
+#nin{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:0;font:bold 17px 'Trebuchet MS',system-ui,sans-serif;background:#0b1a28;color:#fff8e7;text-align:center}
+#nok{margin-top:12px;width:100%;padding:11px;border-radius:10px;border:0;background:#ffc83d;color:#10212e;font:900 16px 'Trebuchet MS',system-ui,sans-serif;cursor:pointer}
+#nshuf{margin-top:8px;width:100%;padding:9px;border-radius:10px;border:2px solid #2f5f7f;background:transparent;color:#cfe0ef;font:bold 12.5px 'Trebuchet MS',system-ui,sans-serif;cursor:pointer}
+</style>
+<main>
+<canvas id="c" width="800" height="1400" aria-label="Flappy Bird game. Tap or press Space to fly."></canvas>
+<div id="nbox" hidden><div class="ncard"><h2>Your name?</h2><p>We picked one for you - change it if you like.<br>It shows on the world leaderboard.</p><input id="nin" maxlength="16" autocomplete="off" placeholder="Your name"><button id="nok">SAVE NAME</button><button id="nshuf">&#8635; Suggest another</button></div></div>
+</main>
+<noscript>
+<h1>Flappy Bird - play the free bird flying game online</h1>
+<p>Flappy Bird is a free browser game. Tap the screen (or press Space) to flap and guide the bird through the gaps between bamboo pipes. Every pipe you pass scores one point, and gold coins floating between the pipes add to your coin bank. The sky slowly moves from morning to night while you play, and after 30 points some pipes start sliding up and down.</p>
+<p>Collect coins, unlock seven badges from First Flight to Legend, and post your score on the world leaderboard. The game runs on phones, tablets and desktop browsers with no download or install, and your best score is saved on your device.</p>
+<p><strong>Controls:</strong> tap or click anywhere, press Space or Arrow Up to flap, press P to pause.</p>
+</noscript>
+<script src="game.min.js"></script>
+
+</body></html>
